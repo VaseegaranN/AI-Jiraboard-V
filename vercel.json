@@ -1,0 +1,22 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "functions": {
+    "api/**/*.js": {
+      "maxDuration": 60,
+      "memory": 1024
+    }
+  },
+  "rewrites": [
+    {
+      "source": "/((?!api/).*)",
+      "destination": "/index.html"
+    }
+  ],
+  "env": {
+    "OPEN_ROUTER_API_KEY": "@open_router_api_key",
+    "SITE_URL": "@site_url",
+    "VITE_API_URL": "/api"
+  },
+  "buildCommand": "npm run build",
+  "outputDirectory": "dist"
+}
